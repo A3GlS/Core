@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+
+  path_instructions:
+    - path: "src/**"
+      instructions: |
+        Check correctness, edge cases, security and regression tests.
+        Avoid unrelated refactoring suggestions.
+
+    - path: "test/**"
+      instructions: |
+        Review test coverage, determinism and false positives.
+
+    - path: ".github/workflows/**"
+      instructions: |
+        Review workflow security, permissions, and cross-platform compatibility.
+
+    - path: "**/*.md"
+      instructions: |
+        Check technical accuracy, clarity and consistency.
+        Ensure documentation is accessible to beginners.
