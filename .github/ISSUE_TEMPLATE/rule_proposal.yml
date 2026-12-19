@@ -1,0 +1,22 @@
+name: Rule proposal
+description: Propose an evidence-backed documentation check
+title: "[Rule]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Real problem and target shells
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Synthetic positive and negative examples
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: False-positive risks and intended scope
+    validations:
+      required: true

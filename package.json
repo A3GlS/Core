@@ -1,0 +1,17 @@
+{
+  "name": "@docmtrix/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static cross-shell checks and explicit setup-step coverage for Markdown documentation",
+  "type": "module",
+  "bin": {"docmtrix": "./src/cli.js"},
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.js examples/healthy.md",
+    "lint:docs": "node src/cli.js README.md CONTRIBUTING.md examples/healthy.md"
+  },
+  "engines": {"node": ">=22"},
+  "license": "MIT",
+  "files": ["src", "README.md", "LICENSE", "examples"]
+}

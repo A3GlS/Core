@@ -1,0 +1,24 @@
+name: Bug or false positive
+description: Report a reproducible DocMtrix finding
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal synthetic Markdown example
+      description: Remove any secrets and private project details.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual findings
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DocMtrix version, Node version and OS
+    validations:
+      required: true
