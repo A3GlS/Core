@@ -43,11 +43,14 @@ async function main(args) {
   }
   if (!files.length) throw new Error('Provide at least one Markdown file. Use --help for usage.');
   const results = [];
-  for (const file of [...new Set(files)]) {
+  const seenPaths = new Set();
+  for (const file of files) {
     if (!['.md', '.markdown'].includes(extname(file).toLowerCase())) {
       throw new Error(`Not a Markdown file: ${file}`);
     }
     const path = resolve(file);
+    if (seenPaths.has(path)) continue;
+    seenPaths.add(path);
     const info = await lstat(path);
     if (!info.isFile() || info.size > 5 * 1024 * 1024) {
       throw new Error(`Expected a regular Markdown file no larger than 5 MiB: ${file}`);
