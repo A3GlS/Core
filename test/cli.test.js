@@ -19,6 +19,14 @@ test('problematic example emits three findings as JSON and exits one', () => {
   assert.equal(report.totalFindings,3);
   assert.deepEqual(report.files[0].findings.map(f => f.rule),['DP005','DP001','DP002']);
 });
+test('equivalent paths are scanned once and keep the first spelling', () => {
+  const first = './examples/problematic.md';
+  const result = run('--json',first,'examples/healthy.md','examples/problematic.md');
+  assert.equal(result.status,1);
+  const report = JSON.parse(result.stdout);
+  assert.deepEqual(report.files.map(entry => entry.file),[first,'examples/healthy.md']);
+  assert.equal(report.totalFindings,3);
+});
 test('invalid options, missing files and unsupported extensions exit two', () => {
   for (const args of [[],['--unknown'],['--require','fish','examples/healthy.md'],['missing.md'],['package.json']]) {
     const result = run(...args);
